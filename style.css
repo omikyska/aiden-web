@@ -1,0 +1,107 @@
+/* =========================================================
+   style.css – vzhled stránky AIden
+   Komentáře jako tento prohlížeč ignoruje, jsou jen pro lidi.
+   Komentář začíná lomítkem s hvězdičkou a končí hvězdičkou
+   s lomítkem.
+   ========================================================= */
+
+/* Barvy AIdenu (podle loga) na jednom místě.
+   Když chceš změnit barvu na celém webu, změníš ji jen tady. */
+:root {
+  --fialova: #7c3aed;
+  --modra: #3b82f6;
+  --pozadi: #07071a;      /* skoro černá s nádechem modré */
+  --text: #f5f5ff;        /* skoro bílá */
+  --sedy-text: #b4b4d0;   /* tlumený text */
+}
+
+/* body = celá stránka */
+body {
+  margin: 0;                                /* zruší bílý okraj kolem stránky */
+  font-family: "Poppins", Arial, sans-serif;/* písmo; Arial je záloha */
+  background: var(--pozadi);
+  color: var(--text);
+}
+
+/* .hero = hlavní blok uprostřed (v HTML má class="hero") */
+.hero {
+  min-height: 100vh;          /* vysoký přes celou obrazovku */
+  display: flex;              /* flex = rozložení obsahu... */
+  flex-direction: column;     /* ...pod sebe */
+  align-items: center;        /* vodorovně na střed */
+  justify-content: center;    /* svisle na střed */
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+  /* Dvě rozmazané barevné „skvrny“ v rozích, jako na logu */
+  background:
+    radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.45), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.45), transparent 40%),
+    var(--pozadi);
+}
+
+/* Hlavní nadpis „Aiden“ */
+h1 {
+  font-size: 96px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(124, 58, 237, 0.6); /* jemná záře */
+}
+
+/* Písmeno A má fialovo-modrý přechod jako v logu */
+.pismeno-a {
+  background: linear-gradient(135deg, var(--fialova), var(--modra));
+  -webkit-background-clip: text;  /* přechod jen uvnitř písmene */
+  background-clip: text;
+  color: transparent;
+}
+
+/* Slogan KÓDUJ • TVOŘ • UČ SE */
+.slogan {
+  text-transform: uppercase;  /* všechno velkými písmeny */
+  letter-spacing: 6px;        /* větší mezery mezi písmeny */
+  font-size: 18px;
+  color: var(--text);
+  margin: 16px 0 8px;
+}
+
+.tecka {
+  color: var(--fialova);
+  margin: 0 8px;
+}
+
+/* Obyčejný odstavec */
+p {
+  font-size: 20px;
+  max-width: 500px;           /* aby text nebyl moc široký */
+  margin: 0 0 40px;           /* mezera: nahoře 0, po stranách 0, dole 40 */
+  color: var(--sedy-text);
+}
+
+/* Tlačítko */
+button {
+  font-family: inherit;       /* stejné písmo jako zbytek stránky */
+  font-size: 20px;
+  font-weight: 600;
+  padding: 16px 44px;         /* vnitřní okraj: nahoře/dole 16, po stranách 44 */
+  border: none;
+  border-radius: 999px;       /* úplně kulaté rohy */
+  background: linear-gradient(135deg, var(--fialova), var(--modra));
+  color: white;
+  cursor: pointer;            /* po najetí myší se ukáže ručička */
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.6); /* zářící okraj */
+  transition: transform 0.15s, box-shadow 0.15s; /* změna proběhne plynule */
+}
+
+/* :hover = když na tlačítko najedeš myší */
+button:hover {
+  transform: translateY(-3px);                   /* trochu vyskočí nahoru */
+  box-shadow: 0 0 40px rgba(99, 102, 241, 0.9);  /* a víc září */
+}
+
+/* Na mobilu (obrazovka užší než 600 px) zmenšíme nadpis */
+@media (max-width: 600px) {
+  h1 { font-size: 64px; }
+  .slogan { font-size: 14px; letter-spacing: 4px; }
+}
