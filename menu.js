@@ -1,5 +1,5 @@
 // =========================================================
-// menu.js – záložky Lekce / Procvičování / Hry
+// menu.js – rozcestník (3 bannery) a seznamy Lekce / Procvičování / Hry
 // Seznam lekcí a kvízů se vytváří z obsah.js (LEKCE, OKRUHY).
 // =========================================================
 
@@ -44,11 +44,18 @@ function vytvorSeznam(typ) {
 
 document.getElementById("lekce").innerHTML = vytvorSeznam("lekce");
 document.getElementById("procvicovani").innerHTML = vytvorSeznam("kviz");
+document.getElementById("pocet-lekci").textContent = LEKCE.length + " lekcí";
+document.getElementById("pocet-kvizu").textContent = LEKCE.length + " kvízů";
 
 
-// Přepínání záložek podle konce adresy (#lekce, #procvicovani, #hry)
+// Co ukázat, podle konce adresy:
+//   menu.html               → rozcestník se třemi bannery
+//   menu.html#lekce         → seznam lekcí (a záložky nahoře)
+//   menu.html#procvicovani  → seznam kvízů
+//   menu.html#hry           → výběr her
 function ukazZalozku() {
-  const vybrana = location.hash.replace("#", "") || "lekce";
+  const vybrana = location.hash.replace("#", "") || "rozcestnik";
+  const naRozcestniku = vybrana === "rozcestnik";
 
   document.querySelectorAll(".panel").forEach(function (panel) {
     panel.style.display = panel.id === vybrana ? "block" : "none";
@@ -57,6 +64,12 @@ function ukazZalozku() {
   document.querySelectorAll(".zalozky a").forEach(function (a) {
     a.classList.toggle("aktivni", a.dataset.zalozka === vybrana);
   });
+
+  // Záložky a odkaz „Zpět na výběr“ jen mimo rozcestník
+  document.getElementById("zalozky").style.display = naRozcestniku ? "none" : "flex";
+  document.getElementById("zpet-rozcestnik").style.display = naRozcestniku ? "none" : "inline";
+
+  window.scrollTo(0, 0);
 }
 
 // Spusť při načtení a pak pokaždé, když se změní # v adrese

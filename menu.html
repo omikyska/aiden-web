@@ -12,19 +12,44 @@
 <body class="stranka">
   <header class="lista">
     <a class="logo" href="index.html"><span class="pismeno-a">A</span>iden</a>
+    <a class="zpet" id="zpet-rozcestnik" href="menu.html">← Zpět na výběr</a>
   </header>
 
   <main class="obsah">
-    <h1>Co chceš dělat?</h1>
 
-    <!-- Záložky: kliknutím se přepne, co je vidět pod nimi -->
-    <nav class="zalozky">
+    <!-- ROZCESTNÍK: tři velké bannery (ukáže se jako první) -->
+    <section id="rozcestnik" class="panel">
+      <h1>Co chceš dělat?</h1>
+      <div class="bannery">
+        <a class="banner" href="#lekce">
+          <span class="banner-ikona">📘</span>
+          <h2>Lekce</h2>
+          <p>Nauč se něco nového. Témata pro 6. až 9. ročník.</p>
+          <span class="stitek" id="pocet-lekci"></span>
+        </a>
+        <a class="banner" href="#procvicovani">
+          <span class="banner-ikona">✏️</span>
+          <h2>Procvičování</h2>
+          <p>Kvízy ke každé lekci. Vyzkoušej, co už umíš.</p>
+          <span class="stitek" id="pocet-kvizu"></span>
+        </a>
+        <a class="banner" href="#hry">
+          <span class="banner-ikona">🎮</span>
+          <h2>Hry</h2>
+          <p>Programuj bloky nebo v Pythonu ve vlastním počítači.</p>
+          <span class="stitek">2 hry</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Záložky se ukážou, až když si vybereš jeden z bannerů -->
+    <nav class="zalozky" id="zalozky">
       <a href="#lekce" data-zalozka="lekce">📘 Lekce</a>
       <a href="#procvicovani" data-zalozka="procvicovani">✏️ Procvičování</a>
       <a href="#hry" data-zalozka="hry">🎮 Hry</a>
     </nav>
 
-    <!-- Obsah první a druhé záložky vytvoří menu.js z obsah.js -->
+    <!-- Obsah těchto dvou panelů vytvoří menu.js z obsah.js -->
     <section id="lekce" class="panel"></section>
     <section id="procvicovani" class="panel"></section>
 
@@ -41,8 +66,8 @@
         <a class="karta karta-odkaz" href="pocitac.html">
           <div class="ikona">💻</div>
           <h2>Virtuální počítač</h2>
-          <p>Vlastní počítač s plochou a soubory. Zkoušej programovat v Pythonu – nic nerozbiješ.</p>
-          <span class="stitek">Python · mise k splnění</span>
+          <p>Vlastní počítač s plochou a soubory. Uč se Python s lekcemi a misemi – nic nerozbiješ.</p>
+          <span class="stitek">Python · 11 lekcí · 15 misí</span>
         </a>
       </div>
     </section>

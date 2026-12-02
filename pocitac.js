@@ -15,7 +15,7 @@
 // Soubor = { typ: "soubor", obsah: "text souboru" }
 
 const KLIC_DISK = "aiden-pocitac-disk";
-const KLIC_MISE = "aiden-pocitac-mise";
+const KLIC_MISE = "aiden-pocitac-mise-v2";
 
 const VYCHOZI_DISK = {
   typ: "slozka",
@@ -80,28 +80,61 @@ while True:
 ` }
       }
     },
+    "Lekce": { typ: "slozka", deti: lekceJakoSoubory() },
+    "Moje projekty": { typ: "slozka", deti: {} },
     "Čti mě.txt": { typ: "soubor", obsah:
 `Vítej ve virtuálním počítači AIden!
 
 Tady si můžeš zkoušet programovat a nic nerozbiješ.
 Všechno se ukládá jen v tomhle prohlížeči.
 
+JAK ZAČÍT
+1. Otevři ikonu 📚 Lekce Pythonu a začni lekcí 01-co-je-python.py.
+   Každá lekce je program: nahoře vysvětlení, dole příklad,
+   který spustíš tlačítkem ▶ Spustit.
+2. Otevři ikonu 🎯 Mise. Jsou rozdělené od lehkých po těžké
+   a každá tě provede krok za krokem.
+3. Ve složce Moje projekty tvoř úplně vlastní programy.
+
+TIPY
 • Dvojklikem otevřeš složku nebo soubor.
-• Soubory .py jsou programy v Pythonu. Spustíš je tlačítkem ▶ Spustit.
-• Ikona Mise ti dá úkoly, na kterých se naučíš základy.
+• Ctrl + S uloží soubor.
 • Tlačítko „Obnovit počítač“ dole vrátí všechno do začátku.
 ` }
   }
 };
+
+// Ze souboru pocitac-lekce.js udělá soubory do složky Lekce
+function lekceJakoSoubory() {
+  const deti = {};
+  Object.keys(PYTHON_LEKCE).forEach(function (jmeno) {
+    deti[jmeno] = { typ: "soubor", obsah: PYTHON_LEKCE[jmeno] };
+  });
+  return deti;
+}
 
 let disk = nactiDisk();
 
 function nactiDisk() {
   const ulozeny = localStorage.getItem(KLIC_DISK);
   if (ulozeny) {
-    try { return JSON.parse(ulozeny); } catch (e) { /* poškozená data → výchozí */ }
+    try { return doplnChybejici(JSON.parse(ulozeny)); } catch (e) { /* poškozená data → výchozí */ }
   }
   return JSON.parse(JSON.stringify(VYCHOZI_DISK));   // hluboká kopie
+}
+
+// Kdo měl počítač uložený ze starší verze, dostane nové složky a lekce
+// (jeho vlastní soubory zůstanou, jak jsou)
+function doplnChybejici(d) {
+  ["Lekce", "Moje projekty"].forEach(function (slozka) {
+    if (!d.deti[slozka]) d.deti[slozka] = JSON.parse(JSON.stringify(VYCHOZI_DISK.deti[slozka]));
+  });
+  if (d.deti["Lekce"].typ === "slozka") {
+    Object.keys(PYTHON_LEKCE).forEach(function (jmeno) {
+      if (!d.deti["Lekce"].deti[jmeno]) d.deti["Lekce"].deti[jmeno] = { typ: "soubor", obsah: PYTHON_LEKCE[jmeno] };
+    });
+  }
+  return d;
 }
 
 function ulozDisk() {
@@ -228,7 +261,8 @@ function doPopredi(okno) {
 // Ikony na ploše
 const IKONY = [
   { ikona: "📁", nazev: "Soubory", akce: function () { otevriSoubory(""); } },
-  { ikona: "🐍", nazev: "Python", akce: function () { otevriSoubor("Dokumenty/ahoj.py"); } },
+  { ikona: "📚", nazev: "Lekce Pythonu", akce: function () { otevriSoubory("Lekce"); } },
+  { ikona: "💡", nazev: "Moje projekty", akce: function () { otevriSoubory("Moje projekty"); } },
   { ikona: "🎯", nazev: "Mise", akce: otevriMise },
   { ikona: "📄", nazev: "Čti mě.txt", akce: function () { otevriSoubor("Čti mě.txt"); } }
 ];
@@ -404,87 +438,112 @@ function otevriSoubor(cesta) {
 }
 
 
-// --- Aplikace MISE ---
-const MISE = [
-  {
-    nazev: "Spusť svůj první program",
-    zadani: "Otevři složku Dokumenty, dvojklikem otevři ahoj.py a zmáčkni ▶ Spustit.",
-    napoveda: "Na ploše dvakrát klikni na Soubory → Dokumenty → ahoj.py.",
-    splneno: function (v) { return v.jmeno === "ahoj.py" && v.uspech; }
-  },
-  {
-    nazev: "Pozdrav sám sebe",
-    zadani: "Uprav ahoj.py tak, aby místo „Ahoj, světe!“ pozdravil tebe – třeba „Ahoj, Ondro!“. Ulož a spusť.",
-    napoveda: "Text mezi uvozovkami v print(\"...\") můžeš libovolně přepsat.",
-    splneno: function (v) { return v.jmeno === "ahoj.py" && v.uspech && /ahoj/i.test(v.text) && !/světe/i.test(v.text); }
-  },
-  {
-    nazev: "Odpočet",
-    zadani: "Vytvoř nový soubor odpocet.py, který vypíše čísla od 10 do 1 – každé na nový řádek.",
-    napoveda: "Použij cyklus. range(10, 0, -1) počítá od 10 dolů a skončí před 0.",
-    splneno: function (v) {
-      const radky = v.text.trim().split("\n").map(function (r) { return r.trim(); });
-      return v.jmeno === "odpocet.py" && v.uspech && radky.join(",") === "10,9,8,7,6,5,4,3,2,1";
-    }
-  },
-  {
-    nazev: "Uhodni číslo",
-    zadani: "Ve složce Hry spusť hadej-cislo.py a uhodni tajné číslo.",
-    napoveda: "Program ti napoví, jestli je číslo větší, nebo menší. Začni uprostřed – u čísla 10.",
-    splneno: function (v) { return v.jmeno === "hadej-cislo.py" && /Uhodl jsi/.test(v.text); }
-  },
-  {
-    nazev: "Program, který píše soubory",
-    zadani: "Napiš program, který vytvoří soubor pozdrav.txt s libovolným textem. Pak ho najdi ve složce a otevři.",
-    napoveda: "with open(\"pozdrav.txt\", \"w\") as f:\n    f.write(\"Ahoj ze souboru!\")",
-    splneno: function () { return existujeKdekoli(disk, "pozdrav.txt"); }
-  }
-];
+// --- Aplikace MISE (průvodce) ---
+// Seznam misí je v souboru pocitac-mise.js (UROVNE_MISI).
 
-let splneneMise = JSON.parse(localStorage.getItem(KLIC_MISE) || "[]");
+let splneneMise = JSON.parse(localStorage.getItem(KLIC_MISE) || "[]");   // id splněných misí
 let vykresliMise = null;
 let oknoMise = null;
+
+function vsechnyMise() {
+  return UROVNE_MISI.reduce(function (vse, u) { return vse.concat(u.mise); }, []);
+}
+
+// První nesplněná mise = ta, kterou průvodce doporučí
+function doporucenaMise() {
+  return vsechnyMise().find(function (m) { return !splneneMise.includes(m.id); });
+}
 
 function otevriMise() {
   // Když už je okno s misemi otevřené, jen ho přenes dopředu
   if (oknoMise) { doPopredi(oknoMise); return; }
 
-  const okno = otevriOkno("🎯 Mise", 380, 420);
+  const okno = otevriOkno("🎯 Mise", 440, 500);
   oknoMise = okno;
   const telo = okno.querySelector(".okno-telo");
   telo.classList.add("mise");
 
   vykresliMise = function () {
-    telo.innerHTML = `<p class="mise-skore">Splněno ${splneneMise.length} z ${MISE.length}</p>`;
-    MISE.forEach(function (m, i) {
-      const hotovo = splneneMise.includes(i);
-      const blok = document.createElement("div");
-      blok.className = "mise-polozka" + (hotovo ? " hotovo" : "");
-      blok.innerHTML = `<b>${hotovo ? "✅" : "⬜"} ${i + 1}. ${m.nazev}</b><p></p><details><summary>Nápověda</summary><pre></pre></details>`;
-      blok.querySelector("p").textContent = m.zadani;
-      blok.querySelector("pre").textContent = m.napoveda;
-      telo.appendChild(blok);
+    const vse = vsechnyMise();
+    const dalsi = doporucenaMise();
+    telo.innerHTML = `<p class="mise-skore">Splněno ${splneneMise.length} z ${vse.length} misí</p>
+      <div class="mise-ukazatel"><div style="width: ${Math.round(100 * splneneMise.length / vse.length)}%"></div></div>`;
+
+    UROVNE_MISI.forEach(function (uroven) {
+      const hotovych = uroven.mise.filter(function (m) { return splneneMise.includes(m.id); }).length;
+      const sekce = document.createElement("details");
+      sekce.className = "mise-uroven";
+      // Rozbalená je úroveň s doporučenou misí
+      sekce.open = !!dalsi && uroven.mise.includes(dalsi);
+      sekce.innerHTML = `<summary><b></b> <span class="mise-pocet">${hotovych}/${uroven.mise.length}</span></summary><p class="mise-popis"></p>`;
+      sekce.querySelector("summary b").textContent = uroven.nazev;
+      sekce.querySelector(".mise-popis").textContent = uroven.popis;
+
+      uroven.mise.forEach(function (m) {
+        const hotovo = splneneMise.includes(m.id);
+        const blok = document.createElement("div");
+        blok.className = "mise-polozka" + (hotovo ? " hotovo" : "") + (m === dalsi ? " dalsi" : "");
+        blok.innerHTML = `
+          <b>${hotovo ? "✅" : (m === dalsi ? "👉" : "⬜")} <span class="nazev"></span></b>
+          <p class="zadani"></p>
+          <ol class="kroky"></ol>
+          <div class="mise-tlacitka">
+            <button data-lekce>📖 Lekce</button>
+          </div>
+          <details><summary>💡 Nápověda (ukázka kódu)</summary><pre></pre></details>`;
+        blok.querySelector(".nazev").textContent = m.nazev;
+        blok.querySelector(".zadani").textContent = m.zadani;
+        m.kroky.forEach(function (k) {
+          const li = document.createElement("li");
+          li.textContent = k;
+          blok.querySelector(".kroky").appendChild(li);
+        });
+        blok.querySelector("pre").textContent = m.napoveda;
+        blok.querySelector("[data-lekce]").addEventListener("click", function () {
+          otevriSoubor("Lekce/" + m.lekce);
+        });
+        sekce.appendChild(blok);
+      });
+
+      telo.appendChild(sekce);
     });
+
+    if (!dalsi) {
+      const konec = document.createElement("p");
+      konec.className = "mise-skore";
+      konec.textContent = "🏆 Splnil jsi všechny mise! Jsi opravdový programátor. Tvoř dál ve složce Moje projekty.";
+      telo.appendChild(konec);
+    }
   };
 
   okno.priZavreni = function () { vykresliMise = null; oknoMise = null; };
   vykresliMise();
-  okno.style.left = (monitor.clientWidth - 400) + "px";
+  okno.style.left = Math.max(10, monitor.clientWidth - 460) + "px";
 }
 
 function zkontrolujMise(vysledek) {
-  let nova = false;
-  MISE.forEach(function (m, i) {
-    if (!splneneMise.includes(i) && m.splneno(vysledek)) {
-      splneneMise.push(i);
-      nova = true;
+  const nove = [];
+  vsechnyMise().forEach(function (m) {
+    if (!splneneMise.includes(m.id) && m.splneno(vysledek)) {
+      splneneMise.push(m.id);
+      nove.push(m);
     }
   });
-  if (nova) {
+  if (nove.length > 0) {
     localStorage.setItem(KLIC_MISE, JSON.stringify(splneneMise));
     if (vykresliMise) vykresliMise();
     else otevriMise();
+    oznameni("🎉 Mise splněna: " + nove.map(function (m) { return m.nazev; }).join(", "));
   }
+}
+
+// Krátká zpráva nahoře na monitoru, která sama zmizí
+function oznameni(text) {
+  const el = document.createElement("div");
+  el.className = "oznameni";
+  el.textContent = text;
+  monitor.appendChild(el);
+  setTimeout(function () { el.remove(); }, 4000);
 }
 
 function existujeKdekoli(uzel, jmeno) {
@@ -534,6 +593,7 @@ async function spustPython(cesta, vystup, tlacitko) {
   }
 
   vystup.textContent = "";
+  const kod = najdi(cesta).obsah;     // kód programu (kvůli kontrole misí)
   let text = "";
   py.setStdout({ batched: function (s) { text += s + "\n"; vystup.textContent += s + "\n"; } });
   py.setStderr({ batched: function (s) { vystup.textContent += s + "\n"; } });
@@ -569,7 +629,7 @@ async function spustPython(cesta, vystup, tlacitko) {
 
   vystup.scrollTop = vystup.scrollHeight;
   tlacitko.disabled = false;
-  zkontrolujMise({ jmeno: jmenoCesty(cesta), text: text, uspech: uspech });
+  zkontrolujMise({ cesta: cesta, jmeno: jmenoCesty(cesta), kod: kod, text: text, uspech: uspech });
 }
 
 function zapisStrom(FS, cesta, uzel) {
