@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hra: Doveď data do procesoru – AIden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Blockly = hotová knihovna od Googlu na skládání bloků -->
+  <script src="https://unpkg.com/blockly@11/blockly_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@11/msg/cs.js"></script>
+</head>
+<body class="stranka">
+  <header class="lista">
+    <a class="logo" href="index.html"><span class="pismeno-a">A</span>iden</a>
+    <a class="zpet" href="menu.html">← Zpět do menu</a>
+  </header>
+
+  <main class="obsah" style="max-width: 1200px;">
+    <p class="pocitadlo" id="uroven-text">Úroveň 1 ze 3</p>
+    <h1>Doveď data do procesoru</h1>
+    <p id="zadani">Poskládej bloky pod „když klikneš na Spustit“ a doveď balíček dat 📦 až do procesoru.</p>
+
+    <div class="hra">
+      <!-- Vlevo: sem se skládají bloky -->
+      <div id="bloky"></div>
+
+      <!-- Vpravo: hřiště a ovládání -->
+      <div>
+        <canvas id="hriste"></canvas>
+        <div class="ovladani">
+          <button id="spustit">▶ Spustit</button>
+          <button id="znovu" class="vedlejsi">↺ Znovu</button>
+        </div>
+        <p class="zprava" id="zprava"></p>
+        <button id="dalsi-uroven" style="display: none;">Další úroveň →</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="hra.js"></script>
+</body>
+</html>
