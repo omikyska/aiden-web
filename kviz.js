@@ -1,82 +1,19 @@
 // =========================================================
-// kviz.js – kvíz k lekci „Z čeho se skládá počítač“
+// kviz.js – jeden kvíz z obsah.js
+// Adresa kviz.html?id=sifry → otázky z lekce s id "sifry"
+// Otázky samotné najdeš v obsah.js u každé lekce (kviz: [...]).
 // =========================================================
 
-// 1) OTÁZKY
-// Každá otázka je „objekt“ ve složených závorkách { }.
-// spravne = pořadí správné odpovědi (počítá se od 0!)
-const otazky = [
-  {
-    otazka: "Která součástka je „mozek“ počítače a provádí příkazy?",
-    moznosti: ["Grafická karta", "Procesor (CPU)", "Zdroj", "Monitor"],
-    spravne: 1,
-    vysvetleni: "Procesor (CPU) počítá a rozhoduje – provádí miliardy příkazů za sekundu."
-  },
-  {
-    otazka: "Co se stane s daty v operační paměti (RAM), když počítač vypneš?",
-    moznosti: ["Zůstanou tam", "Přesunou se na monitor", "Vymažou se", "Vytisknou se"],
-    spravne: 2,
-    vysvetleni: "RAM je jako pracovní stůl – po vypnutí se „uklidí“. Natrvalo se data ukládají na disk."
-  },
-  {
-    otazka: "Kam si počítač ukládá fotky a hry natrvalo?",
-    moznosti: ["Na disk (SSD nebo HDD)", "Do RAM", "Do zdroje", "Do myši"],
-    spravne: 0,
-    vysvetleni: "Disk je jako knihovna – data na něm zůstanou i po vypnutí."
-  },
-  {
-    otazka: "Která součástka vytváří obraz, který vidíš na monitoru?",
-    moznosti: ["Zdroj", "Klávesnice", "Základní deska", "Grafická karta (GPU)"],
-    spravne: 3,
-    vysvetleni: "Grafická karta je jako malíř – rychle kreslí obrázky pro monitor."
-  },
-  {
-    otazka: "Co dělá základní deska?",
-    moznosti: [
-      "Propojuje všechny součástky",
-      "Chladí procesor",
-      "Ukládá fotky",
-      "Přehrává zvuk"
-    ],
-    spravne: 0,
-    vysvetleni: "Základní deska je jako síť silnic – všechny součástky se do ní zapojují a posílají si přes ni data."
-  },
-  {
-    otazka: "K čemu slouží zdroj?",
-    moznosti: [
-      "Ke zrychlení internetu",
-      "Rozvádí elektřinu ke všem součástkám",
-      "Ukládá hesla",
-      "Kreslí obraz"
-    ],
-    spravne: 1,
-    vysvetleni: "Zdroj bere elektřinu ze zásuvky a rozvádí ji. Bez energie nic nefunguje."
-  },
-  {
-    otazka: "Které z těchto zařízení je VSTUPNÍ?",
-    moznosti: ["Monitor", "Reproduktory", "Klávesnice", "Tiskárna"],
-    spravne: 2,
-    vysvetleni: "Klávesnicí posíláš informace DO počítače. Ostatní jsou výstupní – posílají informace Z počítače."
-  },
-  {
-    otazka: "Které z těchto zařízení je VÝSTUPNÍ?",
-    moznosti: ["Myš", "Mikrofon", "Webkamera", "Sluchátka"],
-    spravne: 3,
-    vysvetleni: "Sluchátka ti přinášejí zvuk Z počítače. Myš, mikrofon a webkamera posílají informace DO počítače."
-  }
-];
+const id = new URLSearchParams(location.search).get("id");
+const lekce = LEKCE.find(function (l) { return l.id === id; });
+const kviz = document.getElementById("kviz");
 
-// 2) STAV KVÍZU – proměnné, které se během hry mění
+// STAV KVÍZU – proměnné, které se během hry mění
 let aktualniSada = [];   // otázky, které se právě hrají
 let index = 0;           // na které otázce jsme
 let body = 0;            // kolik správných odpovědí
 let chyby = [];          // otázky, ve kterých hráč chyboval
 
-// Místo na stránce, kam kvíz kreslíme
-const kviz = document.getElementById("kviz");
-
-
-// 3) FUNKCE
 
 // Spustí kvíz s danými otázkami (všechny, nebo jen chyby)
 function spustKviz(sada) {
@@ -93,16 +30,27 @@ function ukazOtazku() {
 
   kviz.innerHTML = `
     <p class="pocitadlo">Otázka ${index + 1} z ${aktualniSada.length} · Body: ${body}</p>
-    <h2>${o.otazka}</h2>
+    <h2></h2>
     <div class="moznosti" id="moznosti"></div>
     <div id="zpetna-vazba"></div>
   `;
+  kviz.querySelector("h2").textContent = o.otazka;
+
+  // Zamíchej pořadí možností, aby správná odpověď nebyla pořád na stejném místě
+  const poradi = o.moznosti.map(function (_, i) { return i; });
+  for (let i = poradi.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const docasne = poradi[i];
+    poradi[i] = poradi[j];
+    poradi[j] = docasne;
+  }
 
   // Pro každou možnost vytvoř tlačítko
   const moznosti = document.getElementById("moznosti");
-  o.moznosti.forEach(function (text, i) {
+  poradi.forEach(function (i) {
     const btn = document.createElement("button");
-    btn.textContent = text;
+    btn.textContent = o.moznosti[i];
+    btn.dataset.puvodni = i;          // zapamatuj si, která to byla možnost
     btn.addEventListener("click", function () {
       vyhodnot(i);
     });
@@ -116,7 +64,8 @@ function vyhodnot(vybrana) {
   const tlacitka = document.querySelectorAll("#moznosti button");
 
   // Zamkni tlačítka a obarvi je
-  tlacitka.forEach(function (btn, i) {
+  tlacitka.forEach(function (btn) {
+    const i = Number(btn.dataset.puvodni);
     btn.disabled = true;
     if (i === o.spravne) btn.classList.add("spravne");
     if (i === vybrana && vybrana !== o.spravne) btn.classList.add("spatne");
@@ -164,7 +113,7 @@ function ukazVysledek() {
         ${chyby.length > 0 ? '<button id="opakovat-chyby">Zopakovat chyby (' + chyby.length + ')</button>' : ""}
         <button id="znovu" class="vedlejsi">Celý kvíz znovu</button>
       </div>
-      <p><a class="zpet" href="lekce-pocitac.html" style="color: var(--sedy-text);">← Zpět na lekci</a></p>
+      <p><a class="odkaz" href="lekce.html?id=${lekce.id}">← Zpět na lekci</a></p>
     </div>
   `;
 
@@ -177,10 +126,17 @@ function ukazVysledek() {
   }
 
   document.getElementById("znovu").addEventListener("click", function () {
-    spustKviz(otazky);
+    spustKviz(lekce.kviz);
   });
 }
 
 
-// 4) START – po načtení stránky spusť kvíz se všemi otázkami
-spustKviz(otazky);
+// START
+if (!lekce) {
+  document.getElementById("kviz-nazev").textContent = "Kvíz nenalezen";
+} else {
+  document.title = "Kvíz: " + lekce.nazev + " – AIden";
+  document.getElementById("kviz-rocnik").textContent = lekce.rocnik + ". ročník · Procvičování";
+  document.getElementById("kviz-nazev").textContent = "Kvíz: " + lekce.nazev;
+  spustKviz(lekce.kviz);
+}

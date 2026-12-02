@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtuální počítač – AIden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Pyodide = Python, který běží přímo v prohlížeči -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body class="stranka">
+  <header class="lista">
+    <a class="logo" href="index.html"><span class="pismeno-a">A</span>iden</a>
+    <a class="zpet" href="menu.html#hry">← Zpět na hry</a>
+  </header>
+
+  <main class="obsah" style="max-width: 1200px;">
+    <h1>💻 Virtuální počítač</h1>
+    <p>Tvůj vlastní počítač v prohlížeči. Otevírej složky, piš programy v Pythonu a plň mise. Nic tu nerozbiješ – soubory se ukládají jen v tomhle prohlížeči.</p>
+
+    <!-- Monitor: plocha, okna a lišta dole vytvoří pocitac.js -->
+    <div class="monitor" id="monitor">
+      <div class="plocha" id="plocha"></div>
+      <div class="hlavni-panel" id="hlavni-panel">
+        <div class="panel-okna" id="panel-okna"></div>
+        <button class="panel-tlacitko" id="obnovit">⟲ Obnovit počítač</button>
+        <span class="hodiny" id="hodiny"></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="pocitac.js"></script>
+</body>
+</html>

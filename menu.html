@@ -16,42 +16,39 @@
 
   <main class="obsah">
     <h1>Co chceš dělat?</h1>
-    <p>Vyber si lekci, procvič si ji v kvízu, nebo si zahraj hru.</p>
 
-    <div class="mrizka">
-      <!-- 1. sloupec: LEKCE -->
-      <section class="karta">
-        <div class="ikona">📘</div>
-        <h2>Lekce</h2>
-        <p>Nauč se něco nového.</p>
-        <a class="polozka" href="lekce-pocitac.html">
-          Z čeho se skládá počítač
-          <small>Lekce 1 · asi 10 minut</small>
-        </a>
-      </section>
+    <!-- Záložky: kliknutím se přepne, co je vidět pod nimi -->
+    <nav class="zalozky">
+      <a href="#lekce" data-zalozka="lekce">📘 Lekce</a>
+      <a href="#procvicovani" data-zalozka="procvicovani">✏️ Procvičování</a>
+      <a href="#hry" data-zalozka="hry">🎮 Hry</a>
+    </nav>
 
-      <!-- 2. sloupec: PROCVIČOVÁNÍ -->
-      <section class="karta">
-        <div class="ikona">✏️</div>
-        <h2>Procvičování</h2>
-        <p>Vyzkoušej, co už umíš.</p>
-        <a class="polozka" href="kviz-pocitac.html">
-          Kvíz: Z čeho se skládá počítač
-          <small>8 otázek · k lekci 1</small>
-        </a>
-      </section>
+    <!-- Obsah první a druhé záložky vytvoří menu.js z obsah.js -->
+    <section id="lekce" class="panel"></section>
+    <section id="procvicovani" class="panel"></section>
 
-      <!-- 3. sloupec: HRY -->
-      <section class="karta">
-        <div class="ikona">🎮</div>
-        <h2>Hry</h2>
-        <p>Programuj skládáním bloků.</p>
-        <a class="polozka" href="hra-bloky.html">
-          Doveď data do procesoru
-          <small>Blokové programování · 3 úrovně</small>
+    <!-- Hry -->
+    <section id="hry" class="panel">
+      <p>Vyber si hru.</p>
+      <div class="mrizka">
+        <a class="karta karta-odkaz" href="hra-bloky.html">
+          <div class="ikona">🧩</div>
+          <h2>Doveď data do procesoru</h2>
+          <p>Programuj skládáním bloků. Naučíš se kroky, otáčení a opakování.</p>
+          <span class="stitek">Blokové programování · 3 úrovně</span>
         </a>
-      </section>
-    </div>
+        <a class="karta karta-odkaz" href="pocitac.html">
+          <div class="ikona">💻</div>
+          <h2>Virtuální počítač</h2>
+          <p>Vlastní počítač s plochou a soubory. Zkoušej programovat v Pythonu – nic nerozbiješ.</p>
+          <span class="stitek">Python · mise k splnění</span>
+        </a>
+      </div>
+    </section>
   </main>
+
+  <script src="obsah.js"></script>
+  <script src="menu.js"></script>
 </body>
 </html>

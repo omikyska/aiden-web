@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kvíz: Z čeho se skládá počítač – AIden</title>
+  <title>Lekce – AIden</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -12,14 +12,14 @@
 <body class="stranka">
   <header class="lista">
     <a class="logo" href="index.html"><span class="pismeno-a">A</span>iden</a>
-    <a class="zpet" href="menu.html">← Zpět do menu</a>
+    <a class="zpet" href="menu.html#lekce">← Zpět na lekce</a>
   </header>
 
-  <main class="obsah">
-    <!-- Sem JavaScript (kviz.js) vykresluje otázky -->
-    <div class="kviz" id="kviz"></div>
-  </main>
+  <!-- Jedna šablona pro všechny lekce.
+       Kterou lekci ukázat, pozná lekce.js z adresy: lekce.html?id=pocitac -->
+  <main class="obsah" id="lekce"></main>
 
-  <script src="kviz.js"></script>
+  <script src="obsah.js"></script>
+  <script src="lekce.js"></script>
 </body>
 </html>
