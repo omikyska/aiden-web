@@ -20,6 +20,12 @@
     <!-- ROZCESTNÍK: tři velké bannery (ukáže se jako první) -->
     <section id="panel-rozcestnik" class="panel">
       <h1>Co chceš dělat?</h1>
+
+      <!-- Hledání v lekcích, kvízech a hrách (obsluhuje menu.js) -->
+      <div class="hledani">
+        <input type="search" id="hledat" placeholder="🔎  Hledej lekci, kvíz nebo hru… (třeba šifry, Python, hesla)" autocomplete="off">
+        <div class="hledani-vysledky" id="vysledky"></div>
+      </div>
       <div class="bannery">
         <a class="banner" href="#lekce">
           <span class="banner-ikona">📘</span>
@@ -55,72 +61,14 @@
 
     <!-- Hry -->
     <section id="panel-hry" class="panel">
-      <p>Vyber si hru.</p>
-      <div class="mrizka">
-        <a class="karta karta-odkaz" href="hra-bloky.html">
-          <div class="ikona">🧩</div>
-          <h2>Doveď data do procesoru</h2>
-          <p>Programuj skládáním bloků. Naučíš se kroky, otáčení a opakování.</p>
-          <span class="stitek">Blokové programování · 3 úrovně</span>
-        </a>
-        <a class="karta karta-odkaz" href="pocitac.html">
-          <div class="ikona">💻</div>
-          <h2>Virtuální počítač</h2>
-          <p>Vlastní počítač s plochou a soubory. Uč se Python s lekcemi a misemi – nic nerozbiješ.</p>
-          <span class="stitek">Python · 11 lekcí · 15 misí</span>
-        </a>
-        <a class="karta karta-odkaz" href="hry/psani-vsemi-deseti.html">
-          <div class="ikona">⌨️</div>
-          <h2>Desetiprstý trenér</h2>
-          <p>Nauč se psát všemi deseti bez dívání na klávesy. Barevná klávesnice ukáže, který prst použít.</p>
-          <span class="stitek">Psaní · 16 lekcí · test rychlosti</span>
-        </a>
-        <a class="karta karta-odkaz" href="hry/binarni.html">
-          <div class="ikona">🔐</div>
-          <h2>Binární trezor</h2>
-          <p>Odemykej trezor binárním kódem. Pochopíš, jak počítač ukládá čísla pomocí 0 a 1.</p>
-          <span class="stitek">Data · dvojková soustava</span>
-        </a>
-        <a class="karta karta-odkaz" href="hry/sifry.html">
-          <div class="ikona">🕵️</div>
-          <h2>Šifrovací agent</h2>
-          <p>Lušti Morseovku, číselné kódy a Caesarovu šifru. Prolom tajnou zprávu bez klíče!</p>
-          <span class="stitek">Data · kódy a šifry</span>
-        </a>
-        <a class="karta karta-odkaz" href="hry/data.html">
-          <div class="ikona">📊</div>
-          <h2>Datová laboratoř</h2>
-          <p>Řaď a filtruj tabulky, počítej součty a průměry a odhal chybný údaj v datech.</p>
-          <span class="stitek">Data · tabulky</span>
-        </a>
-        <a class="karta karta-odkaz" href="hry/robot.html">
-          <div class="ikona">🤖</div>
-          <h2>Robot kurýr</h2>
-          <p>Přečti program jako počítač a urči, kam robot doveze balík. Kroky, otáčení a cykly.</p>
-          <span class="stitek">Algoritmy · čtení programu</span>
-        </a>
-        <a class="karta karta-odkaz" href="hry/zkratky.html">
-          <div class="ikona">⚡</div>
-          <h2>Zkratkový mistr</h2>
-          <p>Kopíruj, vkládej a ukládej bez myši. Trénuj klávesové zkratky přímo na klávesnici.</p>
-          <span class="stitek">Systémy · ovládání počítače</span>
-        </a>
-        <a class="karta karta-odkaz" href="hry/phishing.html">
-          <div class="ikona">🎣</div>
-          <h2>Phishing detektiv</h2>
-          <p>Které e-maily jsou podvod? Odhal falešné adresy, výhry a žádosti o heslo.</p>
-          <span class="stitek">Bezpečnost · e-maily</span>
-        </a>
-        <a class="karta karta-odkaz" href="hry/overovna.html">
-          <div class="ikona">🔍</div>
-          <h2>Ověřovna zpráv</h2>
-          <p>Fakt, nebo názor? Reklama, nebo rada? Nauč se poznat, čemu na internetu věřit.</p>
-          <span class="stitek">Informace · kritické myšlení</span>
-        </a>
-      </div>
+      <p>Vyber si hru podle toho, co chceš trénovat.</p>
+      <!-- Filtr a karty her vytvoří menu.js ze seznamu AIDEN_HRY (rozvrzeni.js) -->
+      <div class="filtr-rocniku" id="filtr-her"></div>
+      <div class="mrizka" id="seznam-her"></div>
     </section>
   </main>
 
+  <script src="rozvrzeni.js"></script>
   <script src="obsah.js"></script>
   <script src="menu.js"></script>
   <script src="efekty.js"></script>

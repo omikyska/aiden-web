@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pro učitele – AIden</title>
+  <meta name="description" content="AIden pro učitele informatiky: lekce, kvízy a hry podle RVP ZV 2021 pro 2. stupeň ZŠ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="stranka">
+
+  <main class="obsah info-stranka">
+    <div class="info-hlavicka">
+      <span class="nadtitulek">Pro učitele</span>
+      <h1>🎓 AIden ve vaší hodině</h1>
+      <p>Hotové interaktivní materiály pro informatiku na 2. stupni. Žáci nepotřebují účet ani instalaci – stačí jim poslat odkaz.</p>
+    </div>
+
+    <!-- Výhody -->
+    <div class="info-mrizka">
+      <div class="karta"><div class="ikona">🎯</div><h3>Podle RVP</h3><p>Témata pokrývají všechny čtyři tematické okruhy informatiky z RVP ZV 2021.</p></div>
+      <div class="karta"><div class="ikona">⚡</div><h3>Bez přípravy</h3><p>Lekce trvají 10–15 minut. Hodí se na začátek hodiny, na opakování i na suplování.</p></div>
+      <div class="karta"><div class="ikona">🔒</div><h3>Bez registrace</h3><p>Žáci se nikam nepřihlašují a nic o sobě nevyplňují. Postup se ukládá jen v jejich prohlížeči.</p></div>
+      <div class="karta"><div class="ikona">🖥️</div><h3>Jen prohlížeč</h3><p>Funguje na školních počítačích, noteboocích i tabletech. Python běží přímo v prohlížeči.</p></div>
+    </div>
+
+    <!-- Jak AIden použít -->
+    <h2 class="info-nadpis">Jak AIden použít ve výuce</h2>
+    <div class="info-postup">
+      <div><b>1</b><h3>Výklad</h3><p>Promítněte lekci a projděte ji se třídou. Každá karta má přirovnání ze života, o kterém se dá diskutovat.</p></div>
+      <div><b>2</b><h3>Samostatná práce</h3><p>Žáci si udělají kvíz. Po každé odpovědi vidí vysvětlení a na konci si opraví chyby.</p></div>
+      <div><b>3</b><h3>Hra a upevnění</h3><p>Ke stejnému tématu si zahrají hru. Rychlejší žáci zkusí těžší obtížnost.</p></div>
+      <div><b>4</b><h3>Programování</h3><p>Ve virtuálním počítači žáci píšou Python, plní mise a nakonec tvoří vlastní projekt.</p></div>
+    </div>
+
+    <!-- Přehled lekcí a výstupů RVP (vyplní ucitele.js) -->
+    <h2 class="info-nadpis">Lekce a očekávané výstupy RVP</h2>
+    <p>Rozdělení do ročníků je náš návrh – RVP učivo do ročníků nedělí. Kódy výstupů odpovídají RVP ZV 2021, obor Informatika, 2. stupeň. Popisy výstupů jsou zkrácené.</p>
+    <div class="filtr-rocniku" id="filtr-rocniku"></div>
+    <div class="tabulka-obal">
+      <table class="rvp-tabulka">
+        <thead><tr><th>Ročník</th><th>Lekce</th><th>Okruh</th><th>Výstupy RVP</th><th></th></tr></thead>
+        <tbody id="rvp-radky"></tbody>
+      </table>
+    </div>
+
+    <!-- Výstupy a co je pokrývá -->
+    <h2 class="info-nadpis">Kde AIden pokrývá jednotlivé výstupy</h2>
+    <div class="vystupy" id="vystupy"></div>
+
+    <!-- Hry k tématům -->
+    <h2 class="info-nadpis">Hry k jednotlivým okruhům</h2>
+    <div class="info-mrizka" id="hry-okruhy"></div>
+
+    <div class="vyzva mala">
+      <h2>Chcete AIden vyzkoušet?</h2>
+      <p>Začněte první lekcí – zabere asi 10 minut.</p>
+      <a class="tlacitko velke" href="lekce.html?id=pocitac">Otevřít první lekci →</a>
+    </div>
+  </main>
+
+  <script src="rozvrzeni.js"></script>
+  <script src="obsah.js"></script>
+  <script src="ucitele.js"></script>
+  <script src="efekty.js"></script>
+</body>
+</html>

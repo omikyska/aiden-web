@@ -48,6 +48,89 @@ document.getElementById("pocet-lekci").textContent = LEKCE.length + " lekcí";
 document.getElementById("pocet-kvizu").textContent = LEKCE.length + " kvízů";
 
 
+// ---------- Hry: karty a filtr podle kategorie ----------
+const seznamHer = document.getElementById("seznam-her");
+const filtrHer = document.getElementById("filtr-her");
+
+function vykresliHry(kategorie) {
+  seznamHer.innerHTML = "";
+  AIDEN_HRY.filter(function (h) { return kategorie === "Vše" || h.kategorie === kategorie; }).forEach(function (h) {
+    const a = document.createElement("a");
+    a.className = "karta karta-odkaz";
+    a.href = h.odkaz;
+    a.innerHTML = `<div class="ikona">${h.ikona}</div><h2></h2><p></p><span class="stitek"></span>`;
+    a.querySelector("h2").textContent = h.nazev;
+    a.querySelector("p").textContent = h.popis;
+    a.querySelector(".stitek").textContent = h.stitek;
+    seznamHer.appendChild(a);
+  });
+}
+
+const KATEGORIE = ["Vše"];
+AIDEN_HRY.forEach(function (h) { if (KATEGORIE.indexOf(h.kategorie) === -1) KATEGORIE.push(h.kategorie); });
+KATEGORIE.forEach(function (k) {
+  const b = document.createElement("button");
+  b.className = "cip-filtr" + (k === "Vše" ? " aktivni" : "");
+  const pocet = k === "Vše" ? AIDEN_HRY.length : AIDEN_HRY.filter(function (h) { return h.kategorie === k; }).length;
+  b.textContent = k + " (" + pocet + ")";
+  b.addEventListener("click", function () {
+    filtrHer.querySelectorAll("button").forEach(function (x) { x.classList.toggle("aktivni", x === b); });
+    vykresliHry(k);
+  });
+  filtrHer.appendChild(b);
+});
+vykresliHry("Vše");
+
+
+// ---------- Hledání v lekcích, kvízech a hrách ----------
+// Hledá bez ohledu na háčky a velká písmena („sifry“ najde „Šifry“).
+function bezDiakritiky(t) {
+  return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+const VSECHNO = [];
+LEKCE.forEach(function (l) {
+  const slova = l.nazev + " " + l.uvod + " " + OKRUHY[l.okruh] + " " + l.karty.map(function (k) { return k.nadpis; }).join(" ");
+  VSECHNO.push({ typ: "Lekce", ikona: l.ikona, nazev: l.nazev, info: l.rocnik + ". ročník", odkaz: "lekce.html?id=" + l.id, text: slova });
+  VSECHNO.push({ typ: "Kvíz", ikona: "✏️", nazev: "Kvíz: " + l.nazev, info: l.kviz.length + " otázek", odkaz: "kviz.html?id=" + l.id, text: slova });
+});
+AIDEN_HRY.forEach(function (h) {
+  VSECHNO.push({ typ: "Hra", ikona: h.ikona, nazev: h.nazev, info: h.kategorie, odkaz: h.odkaz, text: h.nazev + " " + h.popis + " " + h.stitek });
+});
+
+const hledat = document.getElementById("hledat");
+const vysledky = document.getElementById("vysledky");
+
+hledat.addEventListener("input", function () {
+  const dotaz = bezDiakritiky(hledat.value.trim());
+  vysledky.innerHTML = "";
+  if (dotaz.length < 2) return;
+
+  const nalezene = VSECHNO.filter(function (v) {
+    return bezDiakritiky(v.nazev + " " + v.text).indexOf(dotaz) !== -1;
+  })
+    // nejdřív ty, které mají hledané slovo přímo v názvu
+    .sort(function (a, b) {
+      return (bezDiakritiky(b.nazev).indexOf(dotaz) !== -1) - (bezDiakritiky(a.nazev).indexOf(dotaz) !== -1);
+    })
+    .slice(0, 8);
+
+  if (nalezene.length === 0) {
+    vysledky.innerHTML = '<p class="nic">Nic jsme nenašli. Zkus jiné slovo.</p>';
+    return;
+  }
+  nalezene.forEach(function (v) {
+    const a = document.createElement("a");
+    a.href = v.odkaz;
+    a.innerHTML = `<span class="v-ikona">${v.ikona}</span><span class="v-text"><b></b><small></small></span><span class="v-typ"></span>`;
+    a.querySelector("b").textContent = v.nazev;
+    a.querySelector("small").textContent = v.info;
+    a.querySelector(".v-typ").textContent = v.typ;
+    vysledky.appendChild(a);
+  });
+});
+
+
 // Co ukázat, podle konce adresy:
 //   menu.html               → rozcestník se třemi bannery
 //   menu.html#lekce         → seznam lekcí (a záložky nahoře)

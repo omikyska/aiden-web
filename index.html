@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AIden – učení hrou</title>
+  <meta name="description" content="AIden – interaktivní informatika pro 2. stupeň ZŠ. Lekce, kvízy a hry podle RVP, zdarma a bez registrace.">
 
   <!-- Písmo Poppins z Google Fonts (podobné písmu v logu) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,9 @@
   <!-- Náš vlastní vzhled -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="uvod">
+
+  <!-- ===== 1) ÚVODNÍ OBRAZOVKA ===== -->
   <main class="hero">
     <!-- Plovoucí ikonky kolem loga (jen ozdoba) -->
     <div class="plovouci" aria-hidden="true">
@@ -23,7 +26,7 @@
       <span style="--x: 88%; --y: 66%; --d: -1s">🔐</span>
       <span style="--x: 22%; --y: 88%; --d: -3s">⌨️</span>
       <span style="--x: 74%; --y: 88%; --d: -5s">🐍</span>
-      <span style="--x: 50%; --y: 8%;  --d: -6s">📊</span>
+      <span style="--x: 50%; --y: 12%; --d: -6s">📊</span>
     </div>
 
     <!-- Logo se svítící aurou za ním -->
@@ -36,7 +39,10 @@
       <span class="slovo" style="--i: 0">Kóduj</span><span class="tecka">•</span><span class="slovo" style="--i: 1">Tvoř</span><span class="tecka">•</span><span class="slovo" style="--i: 2">Uč se</span>
     </p>
 
-    <button id="start">Začít hrát <span class="sipka">→</span></button>
+    <div class="hero-tlacitka">
+      <button id="start">Začít hrát <span class="sipka">→</span></button>
+      <a class="tlacitko-obrys" href="#nabidka">Co tu najdeš ↓</a>
+    </div>
 
     <!-- Co na webu najdeš -->
     <div class="cipy">
@@ -45,7 +51,166 @@
       <span>🎮 10 her</span>
       <span>🐍 Python</span>
     </div>
+
+    <a class="dolu" href="#nabidka" aria-label="Posunout dolů"><span></span></a>
   </main>
+
+  <!-- ===== 2) CO TU NAJDEŠ ===== -->
+  <section class="sekce" id="nabidka">
+    <div class="sekce-hlavicka">
+      <span class="nadtitulek">Co tu najdeš</span>
+      <h2>Celá informatika na jednom místě</h2>
+      <p>Vyber si, jak se chceš dnes učit. Všechno funguje přímo v prohlížeči.</p>
+    </div>
+    <div class="nabidka">
+      <a class="karta karta-odkaz nabidka-karta" href="menu.html#lekce">
+        <div class="ikona">📘</div>
+        <h3>Lekce</h3>
+        <p>Krátké výklady s příklady a přirovnáními. Témata pro 6. až 9. ročník.</p>
+        <span class="vic">Otevřít lekce →</span>
+      </a>
+      <a class="karta karta-odkaz nabidka-karta" href="menu.html#procvicovani">
+        <div class="ikona">✏️</div>
+        <h3>Procvičování</h3>
+        <p>Kvíz ke každé lekci. Chyby si hned zopakuješ, dokud to nesedí.</p>
+        <span class="vic">Spustit kvíz →</span>
+      </a>
+      <a class="karta karta-odkaz nabidka-karta" href="menu.html#hry">
+        <div class="ikona">🎮</div>
+        <h3>Hry</h3>
+        <p>Šifry, binární čísla, roboti, data i phishing. Každá hra má tři obtížnosti.</p>
+        <span class="vic">Vybrat hru →</span>
+      </a>
+      <a class="karta karta-odkaz nabidka-karta" href="pocitac.html">
+        <div class="ikona">💻</div>
+        <h3>Virtuální počítač</h3>
+        <p>Vlastní počítač v prohlížeči. Programuj v Pythonu a plň mise.</p>
+        <span class="vic">Zapnout počítač →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 3) ČÍSLA ===== -->
+  <section class="sekce pas-cisel" aria-label="AIden v číslech">
+    <div><b data-cil="lekce">0</b><span>lekcí</span></div>
+    <div><b data-cil="otazky">0</b><span>kvízových otázek</span></div>
+    <div><b data-cil="hry">0</b><span>her</span></div>
+    <div><b data-cil="mise">0</b><span>misí v Pythonu</span></div>
+  </section>
+
+  <!-- ===== 4) JAK TO FUNGUJE ===== -->
+  <section class="sekce">
+    <div class="sekce-hlavicka">
+      <span class="nadtitulek">Jak to funguje</span>
+      <h2>Tři kroky k tomu, aby to v hlavě zůstalo</h2>
+    </div>
+    <div class="kroky-uvod">
+      <div class="krok">
+        <span class="krok-cislo">1</span>
+        <div class="ikona">📖</div>
+        <h3>Nauč se</h3>
+        <p>Projdi krátkou lekci. Každé téma má přirovnání ze života a příklady.</p>
+      </div>
+      <div class="krok">
+        <span class="krok-cislo">2</span>
+        <div class="ikona">🎯</div>
+        <h3>Procvič</h3>
+        <p>Vyzkoušej se v kvízu. U každé odpovědi uvidíš, proč je správně nebo špatně.</p>
+      </div>
+      <div class="krok">
+        <span class="krok-cislo">3</span>
+        <div class="ikona">🏆</div>
+        <h3>Zahraj si</h3>
+        <p>Použij, co umíš, ve hře. Chyby si na konci opravíš a zkusíš těžší úroveň.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5) TÉMATA PODLE ROČNÍKŮ (vyplní uvod.js z obsah.js) ===== -->
+  <section class="sekce">
+    <div class="sekce-hlavicka">
+      <span class="nadtitulek">Témata</span>
+      <h2>Co se v kterém ročníku naučíš</h2>
+      <p>Klikni na téma a otevře se lekce.</p>
+    </div>
+    <div class="rocniky-prehled" id="rocniky"></div>
+  </section>
+
+  <!-- ===== 6) HRY (vyplní uvod.js) ===== -->
+  <section class="sekce">
+    <div class="sekce-hlavicka">
+      <span class="nadtitulek">Hry</span>
+      <h2>Uč se hraním</h2>
+      <p>Každá hra procvičuje jednu dovednost z informatiky.</p>
+    </div>
+    <div class="hry-pas" id="hry-pas"></div>
+    <p class="na-stred"><a class="tlacitko" href="menu.html#hry">Všechny hry</a></p>
+  </section>
+
+  <!-- ===== 7) PRO UČITELE ===== -->
+  <section class="sekce">
+    <div class="karta pruh-ucitele">
+      <div>
+        <span class="nadtitulek">Pro učitele</span>
+        <h2>Hotové materiály do hodin informatiky</h2>
+        <ul class="odrazky">
+          <li>✅ Témata podle RVP ZV 2021 pro 2. stupeň</li>
+          <li>✅ Bez registrace a bez instalace – stačí odkaz</li>
+          <li>✅ Funguje na školních počítačích i tabletech</li>
+          <li>✅ Přehled, která lekce plní který očekávaný výstup</li>
+        </ul>
+        <a class="tlacitko" href="pro-ucitele.html">Informace pro učitele →</a>
+      </div>
+      <div class="pruh-ikona" aria-hidden="true">🎓</div>
+    </div>
+  </section>
+
+  <!-- ===== 8) ČASTÉ OTÁZKY ===== -->
+  <section class="sekce" id="otazky">
+    <div class="sekce-hlavicka">
+      <span class="nadtitulek">Časté otázky</span>
+      <h2>Na co se lidé ptají</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Stojí AIden něco?</summary>
+        <p>Ne. Všechny lekce, kvízy a hry jsou zdarma.</p>
+      </details>
+      <details>
+        <summary>Musím se registrovat?</summary>
+        <p>Nemusíš. Stačí otevřít web. Tvůj postup (třeba v trenažéru psaní nebo ve virtuálním počítači) se ukládá jen v tvém prohlížeči.</p>
+      </details>
+      <details>
+        <summary>Pro koho je AIden určený?</summary>
+        <p>Hlavně pro žáky 6. až 9. ročníku základní školy. Hodit se může i učitelům jako materiál do hodin a komukoli, kdo chce začít s informatikou.</p>
+      </details>
+      <details>
+        <summary>Podle čeho jsou lekce sestavené?</summary>
+        <p>Podle Rámcového vzdělávacího programu pro základní vzdělávání (RVP ZV 2021), oboru Informatika. RVP nedělí učivo do ročníků – rozdělení do 6.–9. ročníku je náš návrh.</p>
+      </details>
+      <details>
+        <summary>Na čem to funguje?</summary>
+        <p>V každém moderním prohlížeči na počítači. Většina věcí jde i na tabletu a mobilu. Pro trenažér psaní a klávesové zkratky potřebuješ fyzickou klávesnici.</p>
+      </details>
+      <details>
+        <summary>Kdo za AIdenem stojí?</summary>
+        <p>AIden je studentská firma. Víc se dočteš na stránce <a class="odkaz" href="o-projektu.html">O projektu</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 9) VÝZVA ===== -->
+  <section class="sekce">
+    <div class="vyzva">
+      <h2>Pusť se do toho</h2>
+      <p>První lekce zabere asi 10 minut.</p>
+      <a class="tlacitko velke" href="lekce.html?id=pocitac">Začít první lekcí →</a>
+    </div>
+  </section>
+
+  <script src="rozvrzeni.js"></script>
+  <script src="obsah.js"></script>
+  <script src="uvod.js"></script>
   <script src="efekty.js"></script>
   <script src="script.js"></script>
 </body>
