@@ -8,17 +8,45 @@
   <!-- Písmo Poppins z Google Fonts (podobné písmu v logu) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Náš vlastní vzhled -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="hero">
-    <h1><span class="pismeno-a">A</span>iden</h1>
-    <p class="slogan">Kóduj <span class="tecka">•</span> Tvoř <span class="tecka">•</span> Uč se</p>
-        <button id="start">Začít hrát</button>
+    <!-- Plovoucí ikonky kolem loga (jen ozdoba) -->
+    <div class="plovouci" aria-hidden="true">
+      <span style="--x: 12%; --y: 22%; --d: 0s">💻</span>
+      <span style="--x: 84%; --y: 18%; --d: -2s">🤖</span>
+      <span style="--x: 8%;  --y: 70%; --d: -4s">🧩</span>
+      <span style="--x: 88%; --y: 66%; --d: -1s">🔐</span>
+      <span style="--x: 22%; --y: 88%; --d: -3s">⌨️</span>
+      <span style="--x: 74%; --y: 88%; --d: -5s">🐍</span>
+      <span style="--x: 50%; --y: 8%;  --d: -6s">📊</span>
+    </div>
+
+    <!-- Logo se svítící aurou za ním -->
+    <div class="logo-obal">
+      <div class="aura" aria-hidden="true"></div>
+      <h1 class="logo-velke"><span class="pismeno-a">A</span>iden</h1>
+    </div>
+
+    <p class="slogan">
+      <span class="slovo" style="--i: 0">Kóduj</span><span class="tecka">•</span><span class="slovo" style="--i: 1">Tvoř</span><span class="tecka">•</span><span class="slovo" style="--i: 2">Uč se</span>
+    </p>
+
+    <button id="start">Začít hrát <span class="sipka">→</span></button>
+
+    <!-- Co na webu najdeš -->
+    <div class="cipy">
+      <span>📘 14 lekcí</span>
+      <span>✏️ kvízy</span>
+      <span>🎮 10 her</span>
+      <span>🐍 Python</span>
+    </div>
   </main>
-    <script src="script.js"></script>
+  <script src="efekty.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

@@ -42,8 +42,8 @@ function vytvorSeznam(typ) {
   return html;
 }
 
-document.getElementById("lekce").innerHTML = vytvorSeznam("lekce");
-document.getElementById("procvicovani").innerHTML = vytvorSeznam("kviz");
+document.getElementById("panel-lekce").innerHTML = vytvorSeznam("lekce");
+document.getElementById("panel-procvicovani").innerHTML = vytvorSeznam("kviz");
 document.getElementById("pocet-lekci").textContent = LEKCE.length + " lekcí";
 document.getElementById("pocet-kvizu").textContent = LEKCE.length + " kvízů";
 
@@ -58,7 +58,7 @@ function ukazZalozku() {
   const naRozcestniku = vybrana === "rozcestnik";
 
   document.querySelectorAll(".panel").forEach(function (panel) {
-    panel.style.display = panel.id === vybrana ? "block" : "none";
+    panel.style.display = panel.id === "panel-" + vybrana ? "block" : "none";
   });
 
   document.querySelectorAll(".zalozky a").forEach(function (a) {
@@ -75,3 +75,4 @@ function ukazZalozku() {
 // Spusť při načtení a pak pokaždé, když se změní # v adrese
 window.addEventListener("hashchange", ukazZalozku);
 ukazZalozku();
+
