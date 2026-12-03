@@ -1,0 +1,8 @@
+{
+  "name": "aiden-web",
+  "private": true,
+  "description": "AIden – interaktivní informatika pro 2. stupeň ZŠ",
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}

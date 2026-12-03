@@ -32,6 +32,11 @@ const AIDEN_HRY = [
     popis: "Fakt, nebo názor? Reklama, nebo rada? Nauč se poznat, čemu na internetu věřit.", stitek: "Informace · kritické myšlení" }
 ];
 
+// Uložený režim nastavíme hned, ještě než se vytvoří lišta
+try {
+  if (localStorage.getItem("aiden-rezim") === "svetly") document.documentElement.dataset.rezim = "svetly";
+} catch (e) { /* localStorage nemusí být dostupný */ }
+
 (function () {
   // Kde leží kořen webu? Stránky ve složce hry/ musí odkazovat o úroveň výš.
   const skript = document.currentScript;
@@ -50,7 +55,6 @@ const AIDEN_HRY = [
   nav.innerHTML = `
     <div class="nav-vnitrek">
       <a class="logo" href="${odkaz("index.html")}"><span class="pismeno-a">A</span>iden</a>
-      <button class="nav-hamburger" aria-label="Otevřít nabídku" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="nav-odkazy">
         <a href="${odkaz("menu.html#lekce")}" data-sekce="lekce">📘 Lekce</a>
         <a href="${odkaz("menu.html#procvicovani")}" data-sekce="procvicovani">✏️ Procvičování</a>
@@ -65,7 +69,26 @@ const AIDEN_HRY = [
         <a href="${odkaz("o-projektu.html")}" data-stranka="o-projektu.html">ℹ️ O projektu</a>
         <a class="nav-cta" href="${odkaz("menu.html")}">Začít se učit</a>
       </nav>
+      <button class="prepinac-rezimu" type="button"></button>
+      <button class="nav-hamburger" aria-label="Otevřít nabídku" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>`;
+
+  // ---------- Světlý / tmavý režim ----------
+  // Volbu si pamatujeme v prohlížeči (localStorage), aby platila na všech stránkách.
+  const prepinac = nav.querySelector(".prepinac-rezimu");
+  function nastavRezim(rezim) {
+    document.documentElement.dataset.rezim = rezim;
+    const svetly = rezim === "svetly";
+    prepinac.textContent = svetly ? "🌙" : "☀️";
+    prepinac.title = svetly ? "Přepnout na tmavý režim" : "Přepnout na světlý režim";
+    prepinac.setAttribute("aria-label", prepinac.title);
+  }
+  prepinac.addEventListener("click", function () {
+    const novy = document.documentElement.dataset.rezim === "svetly" ? "tmavy" : "svetly";
+    try { localStorage.setItem("aiden-rezim", novy); } catch (e) { /* soukromé okno */ }
+    nastavRezim(novy);
+  });
+  nastavRezim(document.documentElement.dataset.rezim === "svetly" ? "svetly" : "tmavy");
 
   // Zvýrazni, kde právě jsem
   function zvyrazni() {

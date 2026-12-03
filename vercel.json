@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/vysvetli.mjs": {
+      "includeFiles": "obsah.js",
+      "maxDuration": 30
+    }
+  }
+}

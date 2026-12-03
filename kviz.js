@@ -28,9 +28,12 @@ function spustKviz(sada) {
 function ukazOtazku() {
   const o = aktualniSada[index];
 
+  // Otázky mají stejné jemné barevné bloky jako lekce
+  const barva = ["modra", "zelena", "fialova", "zluta", "ruzova"][index % 5];
   kviz.innerHTML = `
+    <div class="postup-pruh"><div style="width: ${index / aktualniSada.length * 100}%"></div></div>
     <p class="pocitadlo">Otázka ${index + 1} z ${aktualniSada.length} · Body: ${body}</p>
-    <h2></h2>
+    <div class="blok blok-${barva} blok-otazka"><h2></h2></div>
     <div class="moznosti" id="moznosti"></div>
     <div id="zpetna-vazba"></div>
   `;
@@ -82,9 +85,16 @@ function vyhodnot(vybrana) {
 
   const posledni = index === aktualniSada.length - 1;
   document.getElementById("zpetna-vazba").innerHTML = `
-    <div class="vysvetleni"><b>${nadpis}</b><br>${o.vysvetleni}</div>
+    <div class="blok ${vybrana === o.spravne ? "blok-zelena" : "blok-ruzova"} vysvetleni">
+      <b>${nadpis}</b><br>${o.vysvetleni}
+      <div class="blok-asistent"></div>
+    </div>
     <button id="dalsi">${posledni ? "Zobrazit výsledek" : "Další otázka →"}</button>
   `;
+
+  // AI asistent vysvětlí otázku jinak (posíláme číslo otázky v celém kvízu,
+  // protože při opakování chyb je aktualniSada jen výběr)
+  AidenAsistent.tlacitko(document.querySelector("#zpetna-vazba .blok-asistent"), { lekce: lekce.id, otazka: lekce.kviz.indexOf(o) });
 
   document.getElementById("dalsi").addEventListener("click", function () {
     if (posledni) {

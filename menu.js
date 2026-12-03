@@ -19,7 +19,12 @@ function vytvorSeznam(typ) {
   ROCNIKY.forEach(function (rocnik) {
     const lekceRocniku = LEKCE.filter(function (l) { return l.rocnik === rocnik; });
 
-    html += `<h2 class="rocnik">${rocnik}. ročník</h2><div class="mrizka">`;
+    // Každý ročník je „zarolovaný“ – témata se ukážou až po rozkliknutí
+    html += `<details class="rocnik-blok">
+      <summary><span class="rocnik-cislo">${rocnik}.</span> ročník
+        <small>${lekceRocniku.length} ${typ === "lekce" ? (lekceRocniku.length < 5 ? "témata" : "témat") : (lekceRocniku.length < 5 ? "kvízy" : "kvízů")}</small><span class="rocnik-sipka">▾</span>
+      </summary>
+      <div class="mrizka">`;
 
     lekceRocniku.forEach(function (l) {
       const odkaz = typ === "lekce" ? `lekce.html?id=${l.id}` : `kviz.html?id=${l.id}`;
@@ -36,7 +41,7 @@ function vytvorSeznam(typ) {
         </a>`;
     });
 
-    html += "</div>";
+    html += "</div></details>";
   });
 
   return html;
